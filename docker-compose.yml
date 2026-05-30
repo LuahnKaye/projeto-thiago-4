@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  jenkins:
+    build:
+      context: .
+      dockerfile: Dockerfile.jenkins
+    container_name: jenkins-qts
+    user: root
+    privileged: true
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      # Mapeia a pasta do projeto para dentro do Jenkins em /app
+      # Isso facilita pegarmos os códigos de teste no Jenkinsfile!
+      - .:/app
+    networks:
+      - qts_network
+
+  selenium:
+    image: selenium/standalone-chrome:latest
+    container_name: selenium-qts
+    shm_size: "2gb" # Recomendado para evitar crash no Chrome
+    ports:
+      - "4444:4444"
+    networks:
+      - qts_network
+
+networks:
+  qts_network:
+    driver: bridge
+
+volumes:
+  jenkins_home:

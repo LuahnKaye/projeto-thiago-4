@@ -1,0 +1,4 @@
+roteiro_video_luahn.md
+__pycache__/
+venv/
+.pytest_cache/
